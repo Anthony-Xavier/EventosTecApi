@@ -1,0 +1,22 @@
+package com.eventos.tec.api.domin.adress;
+
+import com.eventos.tec.api.domin.event.Event;
+import jakarta.persistence.*;
+
+import java.util.UUID;
+
+@Table(name= "adress")
+@Entity
+public class Adress {
+    @Id
+    @GeneratedValue
+    private UUID id;
+
+    private String city;
+
+    private String uf;
+
+    @ManyToOne
+    @JoinColumn(name="event_id")
+    private Event event;
+}
